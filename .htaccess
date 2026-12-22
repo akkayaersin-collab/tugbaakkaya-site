@@ -1,0 +1,50 @@
+# Tuğba Akkaya Güzellik ve Estetik Merkezi: .htaccess (LiteSpeed/Apache)
+RewriteEngine On
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -Indexes
+Redirect 301 /koltuk-alti-ve-genital-bolge-kararma-bakimi/ /hizmetlerimiz/leke-bakimlari/
+Redirect 301 /dr-schrammek-green-peel/ /hizmetlerimiz/green-peel-sakarya-tugba-akkaya-guzellik/
+Redirect 301 /sakarya-igneli-epilasyon-tugba-akkaya-guzellik-ve-estetik/ /hizmetlerimiz/igneli-epilasyon/
+Redirect 301 /medikal-cilt-bakimi-nedir/ /blog/medikal-cilt-bakimi-nedir/
+Redirect 301 /sivilceli-ciltler-icin-en-dogru-bakim-uygulamasi/ /blog/sivilceli-ciltler-icin-en-dogru-bakim-uygulamasi/
+Redirect 301 /yaz-aylarinda-lazer-epilasyon/ /blog/yaz-aylarinda-lazer-epilasyon/
+Redirect 301 /yaz-aylarinda-cilt-bakiminin-onemi/ /blog/yaz-aylarinda-cilt-bakiminin-onemi/
+Redirect 301 /yapay-zeka-destekli-cilt-analiz-cihazinin-onemi/ /blog/yapay-zeka-destekli-cilt-analiz-cihazinin-onemi/
+Redirect 301 /yazin-cildimizi-korumanin-en-onemli-yolu/ /blog/yazin-cildimizi-korumanin-en-onemli-yolu/
+Redirect 301 /bolgesel-zayiflama-cihazlari-sonuc-verir-mi/ /blog/bolgesel-zayiflama-cihazlari-sonuc-verir-mi/
+Redirect 301 /cildime-uygun-urunleri-secerken-neye-dikkat-etmeliyim/ /blog/cildime-uygun-urunleri-secerken-neye-dikkat-etmeliyim/
+Redirect 301 /sakaryadan-koreye-uzanan-cilt-bakimi-egitimlerinde-ogrendiklerim/ /blog/sakaryadan-koreye-uzanan-cilt-bakimi-egitimlerinde-ogrendiklerim/
+Redirect 301 /sakaryada-profesyonel-diode-lazer-epilasyon/ /blog/sakaryada-profesyonel-diode-lazer-epilasyon/
+Redirect 301 /mesoestetic/ /markalar/mesoestetic/
+Redirect 301 /phformula/ /markalar/phformula/
+Redirect 301 /genosys/ /markalar/genosys/
+Redirect 301 /playskin/ /markalar/playskin/
+Redirect 301 /skinceuticals/ /markalar/skinceuticals/
+Redirect 301 /schrammek/ /markalar/dr-schrammek/
+Redirect 301 /ballstad/ /markalar/ballstad/
+Redirect 301 /casmara/ /markalar/casmara/
+Redirect 301 /rejuvi/ /markalar/rejuvi/
+Redirect 301 /medikoz/ /markalar/medikoz/
+Redirect 301 /theraderm/ /markalar/theraderm/
+Redirect 301 /ana-sayfa/ /
+RedirectMatch 301 ^/merkezimiz/.*$ /kurumsal/
+RedirectMatch 301 ^/yorumlar/.*$ /
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json text/plain application/xml
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType text/css "access plus 1 month"
+</IfModule>

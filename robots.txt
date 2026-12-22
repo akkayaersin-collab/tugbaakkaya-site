@@ -1,0 +1,3 @@
+# STAGING: arama motorlarına kapalı
+User-agent: *
+Disallow: /
