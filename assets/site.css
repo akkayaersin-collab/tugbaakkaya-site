@@ -62,3 +62,5 @@ footer{background:#fff;border-top:1px solid var(--line)}footer .wrap{padding-top
 .wform{display:grid;gap:16px}.wform label{display:grid;gap:6px;font-size:14px;font-weight:600}.wform input,.wform select,.wform textarea{font:inherit;padding:13px 14px;border:1px solid var(--line);background:#fff;border-radius:2px}
 .vbox{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:60;display:flex;align-items:center;justify-content:center}.vbox[hidden]{display:none}.vin{position:relative;height:min(86vh,760px);aspect-ratio:9/16;max-width:92vw}.vfr,.vfr iframe{width:100%;height:100%;border:0}.vx{position:absolute;right:-6px;top:-46px;background:none;border:0;color:#fff;font-size:38px;cursor:pointer}
 @media(max-width:700px){.cb{display:none}}
+
+#main section[id]{scroll-margin-top:96px}
