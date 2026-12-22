@@ -85,3 +85,10 @@ footer{background:#fff;border-top:1px solid var(--line)}footer .wrap{padding-top
 #brandfilter .tile.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
 #brandfilter .tile.all span{font-weight:700;color:var(--ink);font-size:16px}
 .brandsec[hidden]{display:none}
+/* sabit üst menü */
+header.nav{position:sticky;top:0;z-index:50;background:var(--bg);transition:box-shadow .2s}
+header.nav.scrolled{box-shadow:0 4px 18px rgba(31,42,39,.08);border-bottom:1px solid var(--line)}
+header.nav.scrolled .wrap{padding-top:10px;padding-bottom:10px}
+header.nav .logo img{transition:height .2s,width .2s}
+header.nav.scrolled .logo img{height:58px;width:auto}
+.burger nav{max-height:calc(100vh - 90px);overflow-y:auto}

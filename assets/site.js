@@ -10,3 +10,4 @@ d.addEventListener('submit',function(e){var f=e.target.closest('.wform');if(!f)r
 var m=(tr?'Merhaba, ben '+g('n')+'. '+g('s')+' hakkında bilgi/randevu almak istiyorum.':'Hello, I am '+g('n')+'. I would like information/an appointment about '+g('s')+'.')+(g('p')?(tr?' Telefonum: ':' My phone: ')+g('p'):'')+(g('m')?' '+g('m'):'');
 window.open('https://wa.me/'+f.getAttribute('data-wa')+'?text='+encodeURIComponent(m),'_blank','noopener');});
 })();
+(function(){var h=document.querySelector("header.nav");if(!h)return;var f=function(){h.classList.toggle("scrolled",window.scrollY>40)};f();window.addEventListener("scroll",f,{passive:true})})();
