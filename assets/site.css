@@ -92,3 +92,7 @@ header.nav.scrolled .wrap{padding-top:10px;padding-bottom:10px}
 header.nav .logo img{transition:height .2s,width .2s}
 header.nav.scrolled .logo img{height:58px;width:auto}
 .burger nav{max-height:calc(100vh - 90px);overflow-y:auto}
+
+/* yazılara tıklayınca yanıp sönen imleci gizle (form alanları hariç) */
+body{caret-color:transparent}
+input,textarea,select,[contenteditable="true"]{caret-color:auto}
