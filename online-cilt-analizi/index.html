@@ -78,12 +78,29 @@ nav a.hl{color:var(--acc)!important;font-weight:700}
 
 .tips p+p{margin-top:6px}
 .sharp{background:#FFF7E6;border:1px solid #F0D9A8;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:0 0 12px}
-.slot .oc-prev{transition:transform .2s}
-.tag .tb{display:flex;gap:6px}
-.tag button{border:0;border-radius:6px;background:rgba(255,255,255,.2);color:#fff;font:700 12.5px/1 system-ui,sans-serif;padding:6px 8px;cursor:pointer}
-.tag button:hover{background:rgba(255,255,255,.35)}
 .slot .warn{position:absolute;z-index:2;left:8px;right:8px;top:8px;background:#FFF7E6;color:#8A5A00;border-radius:8px;padding:6px 8px;font-size:12.5px;font-weight:700}
 .slot.has small,.slot.has b,.slot.has .ill{visibility:hidden}
+
+.slot.has .tag span+span{font-weight:600;opacity:.85;font-size:12.5px;margin-left:auto}
+html.cam-open,html.cam-open body{overflow:hidden}
+.oc-cam{position:fixed;inset:0;z-index:1000;background:#0f1513;display:flex;flex-direction:column;color:#fff}
+.oc-cam[hidden]{display:none}
+.cam-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-size:16px}
+.cam-x{background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px}
+.cam-view{position:relative;flex:1;min-height:0;overflow:hidden}
+.cam-view video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.oc-cam.front video{transform:scaleX(-1)}
+.cam-oval{display:none;position:absolute;left:50%;top:48%;width:min(62vw,46vh);height:min(84vw,62vh);transform:translate(-50%,-50%);border:2px dashed rgba(255,255,255,.75);border-radius:50%;pointer-events:none}
+.oc-cam.face .cam-oval{display:block}
+.cam-msg{position:absolute;left:20px;right:20px;top:40%;text-align:center;background:rgba(0,0,0,.6);padding:14px;border-radius:12px;font-size:15px;margin:0}
+.cam-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.cam-bar .cam-gal,.cam-bar .cam-flip{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:999px;padding:10px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.cam-bar .cam-gal{justify-self:start}.cam-bar .cam-flip{justify-self:end}
+.cam-shot{width:72px;height:72px;border-radius:50%;border:5px solid #fff;background:#fff;box-shadow:inset 0 0 0 3px #0f1513;cursor:pointer}
+.cam-shot:active{transform:scale(.94)}
+.oc-cam.flash .cam-view::after{content:"";position:absolute;inset:0;background:#fff;opacity:.7}
+.slot.has .tag span{white-space:nowrap}
+@media(max-width:520px){.slot.has .tag span+span{display:none}.slot .warn{font-size:11.5px;padding:5px 6px}}
 </style></head><body>
 <a class="skip" href="#main">İçeriğe geç</a>
 <div class="top"><div class="wrap"><span>Serdivan, Sakarya · Adatepe Plaza</span><span class="ti"><a href="https://wa.me/905461501554?text=Merhaba%2C%20randevu%20almak%20istiyorum." aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a href="tel:+905461501554" aria-label="Ara 0546 150 15 54" title="Ara 0546 150 15 54"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg><b>0546 150 15 54</b></a><a href="https://www.instagram.com/tugbaakkayaguzellikestetik/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg></a></span></div></div>
@@ -106,13 +123,13 @@ nav a.hl{color:var(--acc)!important;font-weight:700}
 
 <section class="box">
 <h2><span>1</span> Fotoğraflarınız</h2>
-<div class="tips"><p><b>Doğru analiz için:</b> Makyajsız ve temiz ciltle, gün ışığı alan bir pencerenin karşısında çekin. Filtre ve güzellik modu kullanmayın, saçlarınızı toplayın.</p><p>Ön kamerada fotoğraf ters (ayna gibi) ya da yan dönmüş görünürse fotoğrafın altındaki <b>↔ Çevir</b> ve <b>⟳ Döndür</b> düğmeleriyle düzeltebilirsiniz.</p></div>
+<div class="tips"><p><b>Doğru analiz için:</b> Makyajsız ve temiz ciltle, gün ışığı alan bir pencerenin karşısında çekin. Filtre ve güzellik modu kullanmayın, saçlarınızı toplayın.</p></div>
 <h3 class="sub">Uzaktan: tüm yüz görünecek şekilde <em>zorunlu</em></h3>
 <p class="sharp"><b>Fotoğraflar net olmalı.</b> Telefonu sabit tutun, ekranda yüzünüze dokunarak odaklayın ve kolunuzu tam uzatın ya da bir yakınınızdan çekmesini isteyin. Bulanık, karanlık veya filtreli fotoğraflarla sağlıklı analiz yapılamaz.</p>
 <div class="ph">
-<label class="slot" data-req><input type="file" name="on_yuz" accept="image/*" capture="user"><span class="ill"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="30" rx="15" ry="19"/><path d="M14 62c2-10 9-14 18-14s16 4 18 14"/></svg></span><b>Önden</b><small>Yüzünüz tam karşıdan</small></label>
-<label class="slot" data-req><input type="file" name="sag" accept="image/*" capture="user"><span class="ill"><svg viewBox="0 0 64 64"><path d="M24 12c10-2 20 6 20 18 0 4 3 6 3 8s-3 2-3 4c0 6-4 9-10 9-4 0-7-2-8-5"/><path d="M18 62c2-9 7-13 14-13"/></svg></span><b>Sağ taraf</b><small>Sağ yanağınız görünsün</small></label>
-<label class="slot" data-req><input type="file" name="sol" accept="image/*" capture="user"><span class="ill"><svg viewBox="0 0 64 64" style="transform:scaleX(-1)"><path d="M24 12c10-2 20 6 20 18 0 4 3 6 3 8s-3 2-3 4c0 6-4 9-10 9-4 0-7-2-8-5"/><path d="M18 62c2-9 7-13 14-13"/></svg></span><b>Sol taraf</b><small>Sol yanağınız görünsün</small></label>
+<label class="slot" data-req><input type="file" name="on_yuz" accept="image/*"><span class="ill"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="30" rx="15" ry="19"/><path d="M14 62c2-10 9-14 18-14s16 4 18 14"/></svg></span><b>Önden</b><small>Yüzünüz tam karşıdan</small></label>
+<label class="slot" data-req><input type="file" name="sag" accept="image/*"><span class="ill"><svg viewBox="0 0 64 64"><path d="M24 12c10-2 20 6 20 18 0 4 3 6 3 8s-3 2-3 4c0 6-4 9-10 9-4 0-7-2-8-5"/><path d="M18 62c2-9 7-13 14-13"/></svg></span><b>Sağ taraf</b><small>Sağ yanağınız görünsün</small></label>
+<label class="slot" data-req><input type="file" name="sol" accept="image/*"><span class="ill"><svg viewBox="0 0 64 64" style="transform:scaleX(-1)"><path d="M24 12c10-2 20 6 20 18 0 4 3 6 3 8s-3 2-3 4c0 6-4 9-10 9-4 0-7-2-8-5"/><path d="M18 62c2-9 7-13 14-13"/></svg></span><b>Sol taraf</b><small>Sol yanağınız görünsün</small></label>
 </div>
 <h3 class="sub">Yakından <em>zorunlu</em></h3>
 <div class="ph">
@@ -208,24 +225,45 @@ nav a.hl{color:var(--acc)!important;font-weight:700}
 var f=document.getElementById("ocaForm");if(!f)return;
 var WA="905461501554",err=f.querySelector(".err"),btn=f.querySelector(".send"),done=document.querySelector(".done");
 document.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",function(){var d=document.getElementById(b.getAttribute("data-open"));if(d&&d.showModal)d.showModal();else if(d)d.setAttribute("open","")})});
-/* fotoğraf önizleme, çevir/döndür, netlik kontrolü */
-var files={},tf={};
-function applyT(s,name){var im=s.querySelector(".oc-prev");if(!im)return;var t=tf[name];var r=t.rot%360;
-im.style.transform="rotate("+r+"deg)"+(t.flip?" scaleX(-1)":"")+((r===90||r===270)?" scale(.75)":"")}
+/* fotoğraf önizleme ve netlik kontrolü */
+var files={};
 function blurScore(file,cb){var u=URL.createObjectURL(file),i=new Image();i.onload=function(){try{var w=i.naturalWidth,h=i.naturalHeight,r=300/Math.max(w,h),cw=Math.max(3,Math.round(w*r)),ch=Math.max(3,Math.round(h*r));
 var c=document.createElement("canvas");c.width=cw;c.height=ch;var x=c.getContext("2d");x.drawImage(i,0,0,cw,ch);var d=x.getImageData(0,0,cw,ch).data,g=new Float32Array(cw*ch);
 for(var k=0;k<cw*ch;k++)g[k]=.299*d[k*4]+.587*d[k*4+1]+.114*d[k*4+2];var s=0,s2=0,n=0;
 for(var yy=1;yy<ch-1;yy++)for(var xx=1;xx<cw-1;xx++){var p=yy*cw+xx,l=g[p-1]+g[p+1]+g[p-cw]+g[p+cw]-4*g[p];s+=l;s2+=l*l;n++}
 var m=s/n,br=0;for(k=0;k<cw*ch;k++)br+=g[k];cb(s2/n-m*m,br/(cw*ch))}catch(e){cb(999,128)}URL.revokeObjectURL(u)};i.onerror=function(){cb(999,128)};i.src=u}
-f.querySelectorAll(".slot input").forEach(function(inp){inp.addEventListener("change",function(){var s=inp.closest(".slot"),fl=inp.files&&inp.files[0],nm=inp.name;
+function setPhoto(inp,fl){var s=inp.closest(".slot"),nm=inp.name;
 s.classList.remove("bad");["oc-prev","tag","warn"].forEach(function(c){var o=s.querySelector("."+c);if(o)o.remove()});
 if(!fl){delete files[nm];s.classList.remove("has");return}
-files[nm]=fl;tf[nm]={rot:0,flip:false};s.classList.add("has");var im=document.createElement("img");im.className="oc-prev";im.alt="";
+files[nm]=fl;s.classList.add("has");var im=document.createElement("img");im.className="oc-prev";im.alt="";
 im.src=URL.createObjectURL(fl);im.onerror=function(){im.remove()};s.appendChild(im);
-var tg=document.createElement("span");tg.className="tag";tg.innerHTML="<span>✓ "+s.querySelector("b").textContent+"</span><span class=\"tb\"><button type=\"button\" data-a=\"flip\" title=\"Ayna gibi çevir\">↔ Çevir</button><button type=\"button\" data-a=\"rot\" title=\"90° döndür\">⟳ Döndür</button></span>";s.appendChild(tg);
-tg.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();var t=tf[nm];if(b.getAttribute("data-a")==="flip")t.flip=!t.flip;else t.rot=(t.rot+90)%360;applyT(s,nm)})});
+var tg=document.createElement("span");tg.className="tag";tg.innerHTML="<span>✓ "+s.querySelector("b").textContent+"</span><span>Değiştir</span>";s.appendChild(tg);
 blurScore(fl,function(v,br){var msg="";if(v<60)msg="Bu fotoğraf bulanık görünüyor. Daha net bir fotoğraf eklemeniz önerilir.";else if(br<55)msg="Fotoğraf karanlık görünüyor. Gün ışığında yeniden çekmeniz önerilir.";
-if(msg&&files[nm]===fl){var w=document.createElement("span");w.className="warn";w.textContent="⚠ "+msg;s.appendChild(w)}})})});
+if(msg&&files[nm]===fl){var w=document.createElement("span");w.className="warn";w.textContent="⚠ "+msg;s.appendChild(w)}})}
+/* sayfa içi kamera: ekranda ne görünüyorsa fotoğraf da öyle kaydedilir */
+var canCam=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.isSecureContext),skip=false,cam=null;
+function camUI(){if(cam)return cam;var d=document.createElement("div");d.className="oc-cam";d.hidden=true;
+d.innerHTML='<div class="cam-top"><b></b><button type="button" class="cam-x" aria-label="Kapat">✕</button></div><div class="cam-view"><video playsinline muted autoplay></video><span class="cam-oval"></span><p class="cam-msg" hidden></p></div><div class="cam-bar"><button type="button" class="cam-gal">Galeriden seç</button><button type="button" class="cam-shot" aria-label="Fotoğraf çek"></button><button type="button" class="cam-flip">Kamerayı çevir</button></div>';
+document.body.appendChild(d);cam={el:d,v:d.querySelector("video"),t:d.querySelector(".cam-top b"),m:d.querySelector(".cam-msg"),stream:null,face:"user",inp:null};
+d.querySelector(".cam-x").onclick=closeCam;
+d.querySelector(".cam-gal").onclick=function(){var i=cam.inp;closeCam();skip=true;i.click();skip=false};
+d.querySelector(".cam-flip").onclick=function(){cam.face=cam.face==="user"?"environment":"user";startCam()};
+d.querySelector(".cam-shot").onclick=shoot;
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!cam.el.hidden)closeCam()});return cam}
+function stopStream(){if(cam&&cam.stream){cam.stream.getTracks().forEach(function(t){t.stop()});cam.stream=null}}
+function startCam(){stopStream();var c=cam;c.m.hidden=true;c.el.classList.toggle("front",c.face==="user");
+navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:c.face,width:{ideal:1920},height:{ideal:1920}}}).then(function(st){if(c.el.hidden){st.getTracks().forEach(function(t){t.stop()});return}c.stream=st;c.v.srcObject=st;var p=c.v.play();if(p&&p.catch)p.catch(function(){})})
+.catch(function(){c.m.textContent="Kameraya erişilemedi. Telefonunuzun kamerasıyla çekmek veya galeriden seçmek için “Galeriden seç” düğmesine basın.";c.m.hidden=false})}
+function openCam(inp){var c=camUI();c.inp=inp;c.face="user";c.t.textContent=inp.closest(".slot").querySelector("b").textContent;
+c.el.classList.toggle("face",/^(on_yuz|sag|sol)$/.test(inp.name));c.el.hidden=false;document.documentElement.classList.add("cam-open");startCam()}
+function closeCam(){if(!cam)return;stopStream();cam.v.srcObject=null;cam.el.hidden=true;document.documentElement.classList.remove("cam-open")}
+function shoot(){var c=cam,v=c.v,w=v.videoWidth,h=v.videoHeight;if(!w||!h)return;
+var cv=document.createElement("canvas");cv.width=w;cv.height=h;var x=cv.getContext("2d");if(c.face==="user"){x.translate(w,0);x.scale(-1,1)}x.drawImage(v,0,0,w,h);
+c.el.classList.add("flash");setTimeout(function(){c.el.classList.remove("flash")},180);
+cv.toBlob(function(b){if(!b)return;var inp=c.inp;closeCam();setPhoto(inp,new File([b],inp.name+".jpg",{type:"image/jpeg"}))},"image/jpeg",.92)}
+f.querySelectorAll(".slot input").forEach(function(inp){
+inp.addEventListener("click",function(e){if(canCam&&!skip){e.preventDefault();openCam(inp)}});
+inp.addEventListener("change",function(){if(inp.files&&inp.files[0])setPhoto(inp,inp.files[0])})});
 /* görseli küçült, çevir/döndür uygula (EXIF temizlenir) */
 function shrink(file,t){t=t||{rot:0,flip:false};return new Promise(function(res){
 if(!/^image\//.test(file.type)||/heic|heif/i.test(file.type)){res(file);return}
@@ -251,7 +289,7 @@ function openWA(text){var u="https://wa.me/"+WA+"?text="+encodeURIComponent(text
 f.addEventListener("submit",function(e){e.preventDefault();err.hidden=true;var bad=check();
 if(bad.length){err.textContent="Lütfen işaretli alanları tamamlayın: zorunlu 4 fotoğraf, cilt tipi, şikâyetiniz, iletişim bilgileri ve iki onay kutusu.";err.hidden=false;bad[0].scrollIntoView({block:"center",behavior:"smooth"});return}
 btn.disabled=true;var lab=btn.querySelector("span");lab.textContent="Fotoğraflar hazırlanıyor…";
-var keys=Object.keys(files);Promise.all(keys.map(function(k){return shrink(files[k],tf[k])})).then(function(sh){
+var keys=Object.keys(files);Promise.all(keys.map(function(k){return shrink(files[k])})).then(function(sh){
 var fd=new FormData();[].forEach.call(f.elements,function(el){if(!el.name||el.type==="file")return;if((el.type==="checkbox"||el.type==="radio")&&!el.checked)return;fd.append(el.name,el.value)});
 keys.forEach(function(k,i){fd.append(k,sh[i],k+(sh[i].type==="image/jpeg"?".jpg":""))});
 lab.textContent="Gönderiliyor…";
