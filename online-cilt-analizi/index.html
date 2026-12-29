@@ -87,10 +87,10 @@ html.cam-open,html.cam-open body{overflow:hidden}
 .oc-cam[hidden]{display:none}
 .cam-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-size:16px}
 .cam-x{background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px}
-.cam-view{position:relative;flex:1;min-height:0;overflow:hidden}
+.cam-view{position:relative;flex:1;min-height:0;overflow:hidden;container-type:size}
 .cam-view video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .oc-cam.front video{transform:scaleX(-1)}
-.cam-oval{display:none;position:absolute;left:50%;top:48%;width:min(62vw,46vh);height:min(84vw,62vh);transform:translate(-50%,-50%);border:2px dashed rgba(255,255,255,.75);border-radius:50%;pointer-events:none}
+.cam-oval{display:none;position:absolute;left:50%;top:50%;width:min(86vw,64vh);height:min(115vw,86vh);width:min(90cqw,69cqh);height:min(120cqw,92cqh);transform:translate(-50%,-50%);border:3px dashed rgba(255,255,255,.85);border-radius:50%;pointer-events:none}
 .oc-cam.face .cam-oval{display:block}
 .cam-msg{position:absolute;left:20px;right:20px;top:40%;text-align:center;background:rgba(0,0,0,.6);padding:14px;border-radius:12px;font-size:15px;margin:0}
 .cam-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
@@ -101,6 +101,7 @@ html.cam-open,html.cam-open body{overflow:hidden}
 .oc-cam.flash .cam-view::after{content:"";position:absolute;inset:0;background:#fff;opacity:.7}
 .slot.has .tag span{white-space:nowrap}
 @media(max-width:520px){.slot.has .tag span+span{display:none}.slot .warn{font-size:11.5px;padding:5px 6px}}
+.cam-hint{display:none;position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:14px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.8);margin:0}.oc-cam.face .cam-hint{display:block}
 </style></head><body>
 <a class="skip" href="#main">İçeriğe geç</a>
 <div class="top"><div class="wrap"><span>Serdivan, Sakarya · Adatepe Plaza</span><span class="ti"><a href="https://wa.me/905461501554?text=Merhaba%2C%20randevu%20almak%20istiyorum." aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a href="tel:+905461501554" aria-label="Ara 0546 150 15 54" title="Ara 0546 150 15 54"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg><b>0546 150 15 54</b></a><a href="https://www.instagram.com/tugbaakkayaguzellikestetik/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg></a></span></div></div>
@@ -243,7 +244,7 @@ if(msg&&files[nm]===fl){var w=document.createElement("span");w.className="warn";
 /* sayfa içi kamera: ekranda ne görünüyorsa fotoğraf da öyle kaydedilir */
 var canCam=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.isSecureContext),skip=false,cam=null;
 function camUI(){if(cam)return cam;var d=document.createElement("div");d.className="oc-cam";d.hidden=true;
-d.innerHTML='<div class="cam-top"><b></b><button type="button" class="cam-x" aria-label="Kapat">✕</button></div><div class="cam-view"><video playsinline muted autoplay></video><span class="cam-oval"></span><p class="cam-msg" hidden></p></div><div class="cam-bar"><button type="button" class="cam-gal">Galeriden seç</button><button type="button" class="cam-shot" aria-label="Fotoğraf çek"></button><button type="button" class="cam-flip">Kamerayı çevir</button></div>';
+d.innerHTML='<div class="cam-top"><b></b><button type="button" class="cam-x" aria-label="Kapat">✕</button></div><div class="cam-view"><video playsinline muted autoplay></video><span class="cam-oval"></span><p class="cam-hint">Yüzünüz çerçeveyi doldursun</p><p class="cam-msg" hidden></p></div><div class="cam-bar"><button type="button" class="cam-gal">Galeriden seç</button><button type="button" class="cam-shot" aria-label="Fotoğraf çek"></button><button type="button" class="cam-flip">Kamerayı çevir</button></div>';
 document.body.appendChild(d);cam={el:d,v:d.querySelector("video"),t:d.querySelector(".cam-top b"),m:d.querySelector(".cam-msg"),stream:null,face:"user",inp:null};
 d.querySelector(".cam-x").onclick=closeCam;
 d.querySelector(".cam-gal").onclick=function(){var i=cam.inp;closeCam();skip=true;i.click();skip=false};
@@ -258,7 +259,8 @@ function openCam(inp){var c=camUI();c.inp=inp;c.face="user";c.t.textContent=inp.
 c.el.classList.toggle("face",/^(on_yuz|sag|sol)$/.test(inp.name));c.el.hidden=false;document.documentElement.classList.add("cam-open");startCam()}
 function closeCam(){if(!cam)return;stopStream();cam.v.srcObject=null;cam.el.hidden=true;document.documentElement.classList.remove("cam-open")}
 function shoot(){var c=cam,v=c.v,w=v.videoWidth,h=v.videoHeight;if(!w||!h)return;
-var cv=document.createElement("canvas");cv.width=w;cv.height=h;var x=cv.getContext("2d");if(c.face==="user"){x.translate(w,0);x.scale(-1,1)}x.drawImage(v,0,0,w,h);
+var bw=v.clientWidth||w,bh=v.clientHeight||h,sc=Math.max(bw/w,bh/h),sw=Math.round(Math.min(w,bw/sc)),sh=Math.round(Math.min(h,bh/sc)),sx=Math.round((w-sw)/2),sy=Math.round((h-sh)/2);
+var cv=document.createElement("canvas");cv.width=sw;cv.height=sh;var x=cv.getContext("2d");if(c.face==="user"){x.translate(sw,0);x.scale(-1,1)}x.drawImage(v,sx,sy,sw,sh,0,0,sw,sh);
 c.el.classList.add("flash");setTimeout(function(){c.el.classList.remove("flash")},180);
 cv.toBlob(function(b){if(!b)return;var inp=c.inp;closeCam();setPhoto(inp,new File([b],inp.name+".jpg",{type:"image/jpeg"}))},"image/jpeg",.92)}
 f.querySelectorAll(".slot input").forEach(function(inp){
