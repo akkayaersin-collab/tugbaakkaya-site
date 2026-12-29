@@ -69,7 +69,7 @@ foreach ($izinli as $k => $etiket) {
 }
 if (count($fotolar) < 4) { array_map('unlink', glob($dir . '/*') ?: []); @rmdir($dir); out(['ok' => false, 'hata' => 'Fotoğraflar okunamadı. Lütfen JPG/PNG olarak tekrar deneyin.'], 400); }
 
-$kayit = ['tarih' => date('c'), 'veri' => $veri, 'fotolar' => $fotolar, 'onay' => ['kvkk' => true, 'ucret' => true]];
+$kayit = ['tarih' => date('c'), 'durum' => 'Yeni', 'not' => '', 'veri' => $veri, 'fotolar' => $fotolar, 'onay' => ['kvkk' => true, 'ucret' => true]];
 file_put_contents($dir . '/kayit.json', json_encode($kayit, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
 chmod($dir . '/kayit.json', 0600);
 
@@ -80,15 +80,15 @@ $url = $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? 'tugbaakkaya.com') . '/analiz
 if (defined('BILDIRIM_EPOSTA') && BILDIRIM_EPOSTA && ($_POST['test'] ?? '') !== '1') {
     $govde = "Yeni online cilt analizi başvurusu\n\n";
     foreach ($veri as $v) if ($v['deger'] !== '') $govde .= $v['etiket'] . ': ' . $v['deger'] . "\n";
-    $govde .= "\nFotoğraflar ve tüm bilgiler: $url\n(Bağlantı " . SAKLAMA_GUN . " gün sonra otomatik silinir.)\n";
+    $govde .= "\nFotoğraflar ve tüm bilgiler (panel şifresiyle açılır): $url\nTüm kayıtlar: " . preg_replace('~goruntule\.php.*$~', 'panel.php', $url) . "\n";
     $konu = '=?UTF-8?B?' . base64_encode('Online cilt analizi: ' . $veri['ad']['deger']) . '?=';
     @mail(BILDIRIM_EPOSTA, $konu, $govde, "From: Online Analiz <noreply@tugbaakkaya.com>\r\nContent-Type: text/plain; charset=UTF-8");
 }
 
 /* eski kayıtları temizle */
 foreach (glob($base . '/*', GLOB_ONLYDIR) ?: [] as $d) {
-    if (preg_match('/^[a-f0-9]{32}$/', basename($d)) && filemtime($d) < $now - SAKLAMA_GUN * 86400) {
-        array_map('unlink', glob($d . '/*') ?: []); @rmdir($d);
-    }
+    if (!preg_match('/^[a-f0-9]{32}$/', basename($d))) continue;
+    $kk = json_decode((string)@file_get_contents($d . '/kayit.json'), true) ?: [];
+    if (kayit_zamani($kk, $d) < $now - SAKLAMA_GUN * 86400) kayit_sil(basename($d));
 }
 out(['ok' => true, 'id' => $id, 'url' => $url]);
