@@ -96,3 +96,12 @@ header.nav.scrolled .logo img{height:58px;width:auto}
 /* yazılara tıklayınca yanıp sönen imleci gizle (form alanları hariç) */
 body{caret-color:transparent}
 input,textarea,select,[contenteditable="true"]{caret-color:auto}
+
+/* menüde öne çıkan bağlantı */
+nav a.hl{color:var(--acc);font-weight:700}
+.burger nav a.hl{color:var(--acc)}
+/* menü sığdırma */
+.menu a,.nav .btn{white-space:nowrap}
+@media(max-width:1320px){.menu{gap:18px;font-size:14px}}
+@media(max-width:1180px){.menu{gap:13px;font-size:13.5px}header.nav .btn{padding-left:16px;padding-right:16px}}
+@media(max-width:1100px){.menu{display:none!important}.burger{display:block!important}}

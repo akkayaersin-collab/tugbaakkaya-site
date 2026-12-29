@@ -1,0 +1,54 @@
+<?php
+/* Uzman görünümü: gizli bağlantıyla başvuruyu ve fotoğrafları gösterir. */
+declare(strict_types=1);
+header('X-Robots-Tag: noindex, nofollow');
+header('Cache-Control: no-store, private');
+header('Referrer-Policy: no-referrer');
+require __DIR__ . '/ayarlar.php';
+
+$id = (string)($_GET['id'] ?? '');
+if (!preg_match('/^[a-f0-9]{32}$/', $id)) { http_response_code(404); exit('Kayıt bulunamadı.'); }
+$dir = analiz_klasoru() . '/' . $id;
+$json = $dir . '/kayit.json';
+if (!is_file($json)) { http_response_code(404); exit('Bu kayıt bulunamadı veya süresi dolduğu için silindi.'); }
+$k = json_decode((string)file_get_contents($json), true);
+
+/* fotoğraf servis et */
+if (isset($_GET['f'])) {
+    $f = basename((string)$_GET['f']);
+    $ok = false; foreach ($k['fotolar'] as $p) if ($p['dosya'] === $f) $ok = true;
+    $path = $dir . '/' . $f;
+    if (!$ok || !is_file($path)) { http_response_code(404); exit; }
+    $tip = ['jpg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp', 'heic' => 'image/heic'][pathinfo($f, PATHINFO_EXTENSION)] ?? 'application/octet-stream';
+    header('Content-Type: ' . $tip);
+    if (isset($_GET['indir'])) header('Content-Disposition: attachment; filename="' . $f . '"');
+    readfile($path); exit;
+}
+/* kaydı sil */
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['sil'] ?? '') === $id) {
+    array_map('unlink', glob($dir . '/*') ?: []); @rmdir($dir);
+    exit('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><p style="font:16px system-ui;padding:24px">Kayıt ve fotoğraflar silindi.</p>');
+}
+$e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+$silinme = date('d.m.Y', filemtime($dir) + SAKLAMA_GUN * 86400);
+?><!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Online cilt analizi: <?= $e($k['veri']['ad']['deger']) ?></title>
+<style>body{margin:0;font:15.5px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:#F7F7F2;color:#1F2A27}
+.w{max-width:980px;margin:0 auto;padding:24px 18px 60px}h1{font-size:24px;margin:0 0 4px}.m{color:#56625D;font-size:14px;margin:0 0 22px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #DCE2D8;border-radius:12px;overflow:hidden}
+td{padding:10px 14px;border-bottom:1px solid #EEF1EC;vertical-align:top}td:first-child{width:34%;color:#56625D;font-weight:600}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:22px}
+figure{margin:0;background:#fff;border:1px solid #DCE2D8;border-radius:12px;overflow:hidden}figure img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;background:#eee}
+figcaption{padding:8px 12px;font-size:14px;display:flex;justify-content:space-between}a{color:#4D6A5A}
+.b{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.wa{background:#25A55F;color:#fff}.del{background:#fff;color:#C8423F;border:1px solid #C8423F}</style></head><body><div class="w">
+<h1>Online cilt analizi başvurusu</h1>
+<p class="m">Gönderim: <?= $e(date('d.m.Y H:i', strtotime($k['tarih']))) ?> · Bu kayıt <?= $e($silinme) ?> tarihinde otomatik silinir.</p>
+<table><?php foreach ($k['veri'] as $v): if ($v['deger'] === '') continue; ?><tr><td><?= $e($v['etiket']) ?></td><td><?= nl2br($e($v['deger'])) ?></td></tr><?php endforeach; ?></table>
+<div class="g"><?php foreach ($k['fotolar'] as $p): $src = 'goruntule.php?id=' . $id . '&f=' . rawurlencode($p['dosya']); ?>
+<figure><a href="<?= $e($src) ?>" target="_blank" rel="noopener"><img src="<?= $e($src) ?>" alt="<?= $e($p['etiket']) ?>" loading="lazy"></a>
+<figcaption><span><?= $e($p['etiket']) ?></span><a href="<?= $e($src) ?>&indir=1">İndir</a></figcaption></figure><?php endforeach; ?></div>
+<?php $tel = preg_replace('/\D/', '', $k['veri']['telefon']['deger']); if (str_starts_with($tel, '0')) $tel = '9' . $tel; if (strlen($tel) === 10) $tel = '90' . $tel; ?>
+<div class="b"><a class="btn wa" href="https://wa.me/<?= $e($tel) ?>" target="_blank" rel="noopener">Danışana WhatsApp’tan yaz</a>
+<form method="post" onsubmit="return confirm('Kayıt ve fotoğraflar kalıcı olarak silinsin mi?')"><input type="hidden" name="sil" value="<?= $e($id) ?>"><button class="btn del">Kaydı sil</button></form></div>
+</div></body></html>
