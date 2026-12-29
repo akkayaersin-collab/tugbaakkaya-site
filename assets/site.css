@@ -105,3 +105,30 @@ nav a.hl{color:var(--acc);font-weight:700}
 @media(max-width:1320px){.menu{gap:18px;font-size:14px}}
 @media(max-width:1180px){.menu{gap:13px;font-size:13.5px}header.nav .btn{padding-left:16px;padding-right:16px}}
 @media(max-width:1100px){.menu{display:none!important}.burger{display:block!important}}
+/* Hizmetler açılır menüsü */
+.dd{display:flex;align-items:center}
+.ddt{position:relative;display:inline-flex;align-items:center;gap:5px}
+.ddt .chev{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.ddt::after{content:"";position:absolute;left:-24px;right:-24px;top:100%;height:46px}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(31,42,39,.08);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility 0s .18s;z-index:60;font-size:15px;font-weight:500}
+.dd:hover .mega,.dd:focus-within .mega{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.dd:hover .ddt,.dd:focus-within .ddt{color:var(--acc)}
+.dd:hover .chev,.dd:focus-within .chev{transform:rotate(180deg)}
+.mwrap{max-width:1200px;margin:0 auto;padding:30px 32px 22px;display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+.mcol{display:flex;flex-direction:column;gap:12px}
+.mh{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-weight:700;font-size:15.5px;color:var(--ink);line-height:1.25}
+.mh svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mcol a{color:var(--body);text-decoration:none;padding-left:40px;line-height:1.35}
+.mcol a:hover{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.mft{max-width:1200px;margin:0 auto;padding:14px 32px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:700;font-size:14.5px}
+.mft a{color:var(--acc);text-decoration:none}.mft a:hover{text-decoration:underline}
+@media(max-width:1250px){.mwrap{gap:18px;padding:26px 24px 18px}.mcol a{padding-left:0}.mh{font-size:14.5px}}
+/* mobil menüde hizmetler */
+.burger .bsub summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border:0;padding:0;font-weight:600}
+.burger .bsub summary::-webkit-details-marker{display:none}
+.burger .bsub summary::after{content:"+";font-size:20px;line-height:1;color:var(--acc)}
+.burger .bsub[open] summary::after{content:"–"}
+.burger .bsub>div{display:flex;flex-direction:column;gap:10px;padding:10px 0 4px 14px;border-left:2px solid var(--tint);margin-top:10px}
+.burger .bsub .bh{margin:8px 0 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.burger .bsub a{font-weight:500}.burger .bsub .ball{color:var(--acc);font-weight:700}
+.mega a{white-space:normal}
