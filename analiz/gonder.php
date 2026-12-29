@@ -69,7 +69,7 @@ foreach ($izinli as $k => $etiket) {
 }
 if (count($fotolar) < 4) { array_map('unlink', glob($dir . '/*') ?: []); @rmdir($dir); out(['ok' => false, 'hata' => 'Fotoğraflar okunamadı. Lütfen JPG/PNG olarak tekrar deneyin.'], 400); }
 
-$kayit = ['tarih' => date('c'), 'durum' => 'Yeni', 'not' => '', 'veri' => $veri, 'fotolar' => $fotolar, 'onay' => ['kvkk' => true, 'ucret' => true]];
+$kayit = ['tarih' => date('c'), 'dil' => (($_POST['dil'] ?? '') === 'en' ? 'en' : 'tr'), 'durum' => 'Yeni', 'not' => '', 'veri' => $veri, 'fotolar' => $fotolar, 'onay' => ['kvkk' => true, 'ucret' => true]];
 file_put_contents($dir . '/kayit.json', json_encode($kayit, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
 chmod($dir . '/kayit.json', 0600);
 

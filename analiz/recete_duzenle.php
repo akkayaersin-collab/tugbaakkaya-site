@@ -25,7 +25,8 @@ if (isset($_GET['gonder']) && $sira !== null) {
     $liste[$sira]['gonderim'] = date('c'); $k['receteler'] = $liste; unset($k['recete']); $k['durum'] = 'Analiz gönderildi'; kayit_yaz($id, $k);
     $yenimi = count(array_filter($liste, fn($x) => !empty($x['gonderim']))) > 1;
     $ad = trim(explode(' ', trim($v('ad')))[0] ?? '');
-    $msg = "Merhaba $ad, " . ($yenimi ? "size özel hazırladığımız yeni cilt bakım reçeteniz hazır. Aşağıdaki bağlantıdan görebilirsiniz:" : "online cilt analiziniz tamamlandı. Size özel hazırladığımız cilt bakım reçetenizi aşağıdaki bağlantıdan görebilirsiniz:") . "\n\n" . $link($r['token']) . "\n\nSorularınız için buradan yazabilirsiniz.\nTuğba Akkaya Güzellik ve Estetik Merkezi";
+    $en = ($liste[$sira]['dil'] ?? 'tr') === 'en';
+    $msg = $en ? "Hello $ad, " . ($yenimi ? "your new personalised skincare plan is ready. You can view it here:" : "your online skin analysis is complete. You can view your personalised skincare plan here:") . "\n\n" . $link($r['token']) . "\n\nFeel free to message us here with any questions.\nTuğba Akkaya Güzellik ve Estetik Merkezi" : "Merhaba $ad, " . ($yenimi ? "size özel hazırladığımız yeni cilt bakım reçeteniz hazır. Aşağıdaki bağlantıdan görebilirsiniz:" : "online cilt analiziniz tamamlandı. Size özel hazırladığımız cilt bakım reçetenizi aşağıdaki bağlantıdan görebilirsiniz:") . "\n\n" . $link($r['token']) . "\n\nSorularınız için buradan yazabilirsiniz.\nTuğba Akkaya Güzellik ve Estetik Merkezi";
     header('Location: https://wa.me/' . $tel . '?text=' . rawurlencode($msg), true, 303); exit;
 }
 
@@ -45,7 +46,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $yeniR = ['token' => $r['token'] ?? bin2hex(random_bytes(16)), 'olusturma' => $r['olusturma'] ?? date('c'), 'guncelleme' => date('c'), 'gonderim' => $r['gonderim'] ?? null,
         'cilt_tipi' => $t('cilt_tipi', 80), 'bulgular' => $t('bulgular'), 'sabah' => $t('sabah'), 'aksam' => $t('aksam'), 'haftalik' => $t('haftalik', 1500),
         'islemler' => $t('islemler', 1500), 'notlar' => $t('notlar'), 'kontrol' => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($_POST['kontrol'] ?? '')) ? $_POST['kontrol'] : '',
-        'ucret_notu' => !empty($_POST['ucret_notu']), 'urunler' => $urunler];
+        'ucret_notu' => !empty($_POST['ucret_notu']), 'dil' => (($_POST['dil'] ?? '') === 'en' ? 'en' : 'tr'), 'urunler' => $urunler];
     if ($sira !== null) $liste[$sira] = $yeniR; else { $liste[] = $yeniR; $sira = count($liste) - 1; }
     $k['receteler'] = $liste; unset($k['recete']);
     if (($k['durum'] ?? 'Yeni') === 'Yeni') $k['durum'] = 'İncelendi';
@@ -55,7 +56,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 }
 $yeni = empty($r['token']);
 $no = $sira !== null ? $sira + 1 : count($liste) + 1;
-$r += ['cilt_tipi' => $v('cilt_tipi'), 'bulgular' => '', 'sabah' => '', 'aksam' => '', 'haftalik' => '', 'islemler' => '', 'notlar' => '', 'kontrol' => '', 'ucret_notu' => true, 'urunler' => []];
+$ctEn = ['Yağlı' => 'Oily', 'Kuru' => 'Dry', 'Karma (T bölgesi yağlı)' => 'Combination', 'Normal' => 'Normal', 'Emin değilim' => ''];
+$r += ['dil' => $k['dil'] ?? 'tr', 'cilt_tipi' => (($k['dil'] ?? 'tr') === 'en' ? ($ctEn[$v('cilt_tipi')] ?? $v('cilt_tipi')) : $v('cilt_tipi')), 'bulgular' => '', 'sabah' => '', 'aksam' => '', 'haftalik' => '', 'islemler' => '', 'notlar' => '', 'kontrol' => '', 'ucret_notu' => true, 'urunler' => []];
 $secili = array_map(fn($u) => ['s' => $u['s'], 'b' => $u['b'], 'n' => $u['n'], 'i' => $u['i'], 'f' => $u['f'] === null ? '' : fiyat_yaz($u['f']), 'd' => $u['d'] === null ? '' : fiyat_yaz($u['d']), 'ind' => $u['ind'], 'k' => $u['k']], $r['urunler']);
 $tumu = (string)@file_get_contents(__DIR__ . '/urunler.json') ?: '[]';
 $ilk = $k['fotolar'][0]['dosya'] ?? '';
@@ -83,9 +85,11 @@ textarea{min-height:84px;resize:vertical}.cols textarea{min-height:130px}.hint{c
 <div class="sec who"><?php if ($ilk): ?><img src="goruntule.php?id=<?= $e($id) ?>&amp;f=<?= $e(rawurlencode($ilk)) ?>" alt=""><?php endif; ?>
 <div><p><b><?= $e($v('ad')) ?></b> · <?= $e($v('yas')) ?> · kendi gözlemi: <?= $e($v('cilt_tipi')) ?></p><p class="hint"><?= $e($v('problem')) ?></p></div></div>
 <form method="post" id="rf"><input type="hidden" name="csrf" value="<?= $e(csrf()) ?>"><input type="hidden" name="urunler_json" id="uj"><input type="hidden" name="r" value="<?= $e($r['token'] ?? '') ?>">
+<div class="sec"><label style="margin-top:0">Reçete dili</label><select name="dil"><option value="tr"<?= $r['dil'] === 'tr' ? ' selected' : '' ?>>Türkçe</option><option value="en"<?= $r['dil'] === 'en' ? ' selected' : '' ?>>English (İngilizce)</option></select>
+<p class="hint">English seçerseniz danışanın sayfasındaki başlıklar, düğmeler ve WhatsApp mesajı İngilizce olur. Değerlendirme ve rutin metinlerini de İngilizce yazın.</p></div>
 <div class="sec"><h2>Cilt değerlendirmesi</h2>
 <label>Cilt tipi</label><input type="text" name="cilt_tipi" value="<?= $e($r['cilt_tipi']) ?>" list="tipler" style="width:100%;box-sizing:border-box;border:1px solid #C9D2C6;border-radius:10px;padding:11px 12px;font:inherit">
-<datalist id="tipler"><option>Yağlı</option><option>Kuru</option><option>Karma</option><option>Normal</option><option>Hassas</option><option>Karma, hassas</option><option>Nemsiz (dehidrate)</option></datalist>
+<datalist id="tipler"><option>Yağlı</option><option>Kuru</option><option>Karma</option><option>Normal</option><option>Hassas</option><option>Karma, hassas</option><option>Nemsiz (dehidrate)</option><option>Oily</option><option>Dry</option><option>Combination</option><option>Sensitive</option><option>Dehydrated</option></datalist>
 <label>Analiz sonucu / bulgular</label><textarea name="bulgular" placeholder="Örn. Yanaklarda güneş kaynaklı leke, T bölgesinde genişlemiş gözenek ve yağlanma, cilt bariyeri hassas."><?= $e($r['bulgular']) ?></textarea></div>
 <div class="sec"><h2>Bakım rutini</h2><p class="hint" style="margin-top:-6px">Her adımı ayrı satıra yazın; danışanın sayfasında numaralı liste olarak görünür.</p>
 <div class="cols"><div><label>☀ Sabah</label><textarea name="sabah" placeholder="Temizleme jeli ile yıkayın&#10;C vitamini serumu&#10;Nemlendirici&#10;SPF 50 güneş koruyucu"><?= $e($r['sabah']) ?></textarea></div>

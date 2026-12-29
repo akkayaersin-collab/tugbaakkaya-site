@@ -54,7 +54,7 @@ sayfa_bas('Analiz kayıtları');
 .row:hover{border-color:#4D6A5A}.row img{width:64px;height:80px;object-fit:cover;border-radius:8px;background:#EEF1EC}.row b{font-size:16px}.row .s{color:#56625D;font-size:14px}
 .row .p{font-size:14px;color:#3C4944;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .d{font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap;background:#E4EBE3;color:#24342E}.d.Yeni{background:#FDF0D5;color:#8A5A00}
-.bos{background:#fff;border:1px dashed #C9D2C6;border-radius:14px;padding:30px;text-align:center;color:#56625D}details{margin-top:30px}summary{cursor:pointer;color:#56625D}
+.en{font-size:11px;font-weight:800;background:#24342E;color:#fff;border-radius:6px;padding:2px 6px;vertical-align:2px}.bos{background:#fff;border:1px dashed #C9D2C6;border-radius:14px;padding:30px;text-align:center;color:#56625D}details{margin-top:30px}summary{cursor:pointer;color:#56625D}
 @media(max-width:560px){.row{grid-template-columns:52px 1fr}.row img{width:52px;height:66px}.row .d{grid-column:2;justify-self:start}}</style>
 <div class="w">
 <div class="top"><div><h1>Online cilt analizi kayıtları</h1><p class="m" style="margin:0"><?= count($liste) ?> kayıt · kayıtlar <?= SAKLAMA_GUN === 730 ? '2 yıl' : SAKLAMA_GUN . ' gün' ?> saklanır</p></div>
@@ -68,7 +68,7 @@ sayfa_bas('Analiz kayıtları');
 $ara = mb_strtolower($v($k, 'ad') . ' ' . $v($k, 'telefon') . ' ' . $v($k, 'problem') . ' ' . $v($k, 'sehir') . ' ' . ($k['not'] ?? '')); ?>
 <a class="row" href="goruntule.php?id=<?= $id ?>" data-ara="<?= $e($ara) ?>" data-d="<?= $e($dr) ?>">
 <img src="goruntule.php?id=<?= $id ?>&amp;f=<?= $e(rawurlencode($ilk)) ?>" alt="" loading="lazy">
-<span><b><?= $e($v($k, 'ad')) ?></b> <span class="s">· <?= $e($v($k, 'telefon')) ?> · <?= $e(date('d.m.Y H:i', $k['_t'])) ?><?= $v($k, 'cilt_tipi') ? ' · ' . $e($v($k, 'cilt_tipi')) : '' ?></span>
+<span><b><?= $e($v($k, 'ad')) ?></b><?= ($k['dil'] ?? 'tr') === 'en' ? ' <span class="en">EN</span>' : '' ?> <span class="s">· <?= $e($v($k, 'telefon')) ?> · <?= $e(date('d.m.Y H:i', $k['_t'])) ?><?= $v($k, 'cilt_tipi') ? ' · ' . $e($v($k, 'cilt_tipi')) : '' ?></span>
 <span class="p"><?= $e($v($k, 'problem')) ?></span><?php if (!empty($k['not'])): ?><span class="s">Not: <?= $e(mb_strimwidth($k['not'], 0, 90, '…')) ?></span><?php endif; ?></span>
 <span class="d <?= $dr === 'Yeni' ? 'Yeni' : '' ?>"><?= $e($dr) ?><?= ($n = count(receteler($k))) ? ' · ' . $n . ' reçete' : '' ?></span></a>
 <?php endforeach; ?>

@@ -12,17 +12,19 @@ if (!$r) {
     exit('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><p style="font:16px system-ui;padding:24px">Bu reçete bulunamadı veya süresi doldu. Bize WhatsApp’tan yazabilirsiniz: <a href="https://wa.me/905461501554">0546 150 15 54</a></p>');
 }
 $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+$EN = ($r['dil'] ?? 'tr') === 'en'; $L = fn($tr, $en) => $EN ? $en : $tr;
+$gun = fn($iso) => $EN ? (($t = strtotime((string)$iso)) ? date('j F Y', $t) : '') : tarih_tr($iso);
 $ad = $k['veri']['ad']['deger'] ?? '';
 $satirlar = fn($s) => array_values(array_filter(array_map('trim', explode("\n", (string)$s)), 'strlen'));
 $paragraf = fn($s) => nl2br($e($s));
 $ay = ['', 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 $tarih = function ($iso) use ($ay) { $t = strtotime((string)$iso); return $t ? date('j', $t) . ' ' . $ay[(int)date('n', $t)] . ' ' . date('Y', $t) : ''; };
-$wa = ["Merhaba, cilt bakım reçetemdeki ürünleri sipariş etmek istiyorum.", ""];
+$wa = [$L("Merhaba, cilt bakım reçetemdeki ürünleri sipariş etmek istiyorum.", "Hello, I would like to order the products in my skincare plan."), ""];
 foreach ($r['urunler'] as $u) { $p = $u['ind'] ? $u['d'] : $u['f']; $wa[] = '• ' . $u['n'] . ($p ? ' (' . fiyat_yaz($p) . ')' : ''); }
-$wa[] = ""; $wa[] = "Ad soyad: " . $ad;
+$wa[] = ""; $wa[] = $L("Ad soyad: ", "Name: ") . $ad;
 $waTum = 'https://wa.me/905461501554?text=' . rawurlencode(implode("\n", $wa));
-?><!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Cilt bakım reçeteniz | Tuğba Akkaya Güzellik ve Estetik Merkezi</title>
+?><!doctype html><html lang="<?= $EN ? 'en' : 'tr' ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title><?= $L('Cilt bakım reçeteniz', 'Your skincare plan') ?> | Tuğba Akkaya Güzellik ve Estetik Merkezi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap">
 <style>
@@ -57,40 +59,40 @@ ol{margin:0;padding-left:20px}ol li{margin:4px 0}ol li::marker{color:var(--acc);
 .wa{background:#25A55F;color:#fff}.pdf{background:#fff;color:var(--dark);border:1px solid var(--line)!important}
 .sig{text-align:center;margin-top:30px}.sig .nm{font:italic 500 28px "Cormorant Garamond",serif;color:var(--ink);margin:0}.sig .un{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:700}
 .ft{text-align:center;color:var(--mut);font-size:13px;margin-top:26px;line-height:1.6}.ft a{color:var(--acc)}
-@media(max-width:640px){.cols{grid-template-columns:1fr}.card{padding:20px 18px}.pr{grid-template-columns:1fr 1fr;gap:10px}.pc{padding:10px}.disc{top:16px;left:16px}.pc .pz b{font-size:16px}}
+@media(max-width:640px){.ctl{flex-direction:column;align-items:flex-start}.ctl p{margin:0!important}.cols{grid-template-columns:1fr}.card{padding:20px 18px}.pr{grid-template-columns:1fr 1fr;gap:10px}.pc{padding:10px}.disc{top:16px;left:16px}.pc .pz b{font-size:16px}}
 @media print{body{background:#fff}.act,.pc .bt{display:none!important}.card,.hd{break-inside:avoid;border-color:#ccc}.pc{break-inside:avoid}.pg{padding:0}}
 </style></head><body><div class="pg">
 <header class="hd"><img src="/assets/logo.png" alt="Tuğba Akkaya Güzellik ve Estetik Merkezi" width="150" height="68">
-<p class="ey">Online cilt analizi</p><h1>Kişiye özel cilt bakım reçeteniz</h1>
-<p class="to">Sayın <b><?= $e($ad) ?></b></p><p class="dt">Reçete tarihi: <?= $e(tarih_tr($r['olusturma'])) ?><?php if (substr((string)($r['guncelleme'] ?? ''), 0, 10) !== substr((string)$r['olusturma'], 0, 10)): ?> · Güncellendi: <?= $e(tarih_tr($r['guncelleme'])) ?><?php endif; ?></p></header>
+<p class="ey"><?= $L('Online cilt analizi', 'Online skin analysis') ?></p><h1><?= $L('Kişiye özel cilt bakım reçeteniz', 'Your personalised skincare plan') ?></h1>
+<p class="to"><?= $L('Sayın', 'Dear') ?> <b><?= $e($ad) ?></b></p><p class="dt"><?= $L('Reçete tarihi', 'Date') ?>: <?= $e($gun($r['olusturma'])) ?><?php if (substr((string)($r['guncelleme'] ?? ''), 0, 10) !== substr((string)$r['olusturma'], 0, 10)): ?> · <?= $L('Güncellendi', 'Updated') ?>: <?= $e($gun($r['guncelleme'])) ?><?php endif; ?></p></header>
 <?php $no = 0; ?>
-<?php if ($r['cilt_tipi'] || $r['bulgular']): ?><section class="card"><h2><span class="n"><?= ++$no ?></span>Cilt değerlendirmeniz</h2>
-<?php if ($r['cilt_tipi']): ?><span class="chip">Cilt tipi: <?= $e($r['cilt_tipi']) ?></span><?php endif; ?>
+<?php if ($r['cilt_tipi'] || $r['bulgular']): ?><section class="card"><h2><span class="n"><?= ++$no ?></span><?= $L('Cilt değerlendirmeniz', 'Your skin assessment') ?></h2>
+<?php if ($r['cilt_tipi']): ?><span class="chip"><?= $L('Cilt tipi', 'Skin type') ?>: <?= $e($r['cilt_tipi']) ?></span><?php endif; ?>
 <?php if ($r['bulgular']): ?><p><?= $paragraf($r['bulgular']) ?></p><?php endif; ?></section><?php endif; ?>
 <?php $sb = $satirlar($r['sabah']); $ak = $satirlar($r['aksam']); if ($sb || $ak || $r['haftalik']): ?>
-<section class="card"><h2><span class="n"><?= ++$no ?></span>Bakım rutininiz</h2><div class="cols">
-<?php if ($sb): ?><div class="rt"><h3>☀ SABAH</h3><ol><?php foreach ($sb as $s): ?><li><?= $e($s) ?></li><?php endforeach; ?></ol></div><?php endif; ?>
-<?php if ($ak): ?><div class="rt"><h3>☾ AKŞAM</h3><ol><?php foreach ($ak as $s): ?><li><?= $e($s) ?></li><?php endforeach; ?></ol></div><?php endif; ?></div>
-<?php if ($r['haftalik']): ?><div class="rt" style="margin-top:14px"><h3>✦ HAFTALIK</h3><p style="margin:0"><?= $paragraf($r['haftalik']) ?></p></div><?php endif; ?></section><?php endif; ?>
-<?php if ($r['urunler']): ?><section class="card"><h2><span class="n"><?= ++$no ?></span>Size önerdiğimiz ürünler</h2><div class="pr">
+<section class="card"><h2><span class="n"><?= ++$no ?></span><?= $L('Bakım rutininiz', 'Your routine') ?></h2><div class="cols">
+<?php if ($sb): ?><div class="rt"><h3>☀ <?= $L('SABAH', 'MORNING') ?></h3><ol><?php foreach ($sb as $s): ?><li><?= $e($s) ?></li><?php endforeach; ?></ol></div><?php endif; ?>
+<?php if ($ak): ?><div class="rt"><h3>☾ <?= $L('AKŞAM', 'EVENING') ?></h3><ol><?php foreach ($ak as $s): ?><li><?= $e($s) ?></li><?php endforeach; ?></ol></div><?php endif; ?></div>
+<?php if ($r['haftalik']): ?><div class="rt" style="margin-top:14px"><h3>✦ <?= $L('HAFTALIK', 'WEEKLY') ?></h3><p style="margin:0"><?= $paragraf($r['haftalik']) ?></p></div><?php endif; ?></section><?php endif; ?>
+<?php if ($r['urunler']): ?><section class="card"><h2><span class="n"><?= ++$no ?></span><?= $L('Size önerdiğimiz ürünler', 'Recommended products') ?></h2><div class="pr">
 <?php foreach ($r['urunler'] as $u): $fiyat = $u['ind'] ? $u['d'] : $u['f'];
-$msg = 'https://wa.me/905461501554?text=' . rawurlencode("Merhaba, cilt bakım reçetemdeki şu ürünü sipariş etmek istiyorum: " . $u['n'] . ($fiyat ? ' (' . fiyat_yaz($fiyat) . ')' : '') . "\nAd soyad: " . $ad); ?>
-<article class="pc"><?php if ($u['ind']): ?><span class="disc">%<?= (int)round((1 - $u['d'] / $u['f']) * 100) ?> İNDİRİM</span><?php endif; ?>
+$msg = 'https://wa.me/905461501554?text=' . rawurlencode($L("Merhaba, cilt bakım reçetemdeki şu ürünü sipariş etmek istiyorum: ", "Hello, I would like to order this product from my skincare plan: ") . $u['n'] . ($fiyat ? ' (' . fiyat_yaz($fiyat) . ')' : '') . "\n" . $L("Ad soyad: ", "Name: ") . $ad); ?>
+<article class="pc"><?php if ($u['ind']): ?><?php $yz = (int)round((1 - $u['d'] / $u['f']) * 100); ?><span class="disc"><?= $EN ? $yz . '% OFF' : '%' . $yz . ' İNDİRİM' ?></span><?php endif; ?>
 <div class="im"><?php if ($u['i']): ?><img src="<?= $e($u['i']) ?>" alt="<?= $e($u['n']) ?>" loading="lazy"><?php endif; ?></div>
 <span class="br"><?= $e($u['b']) ?></span><span class="nm"><?= $e($u['n']) ?></span>
 <?php if ($u['k']): ?><p class="ku"><?= $e($u['k']) ?></p><?php endif; ?>
-<?php if ($fiyat): ?><div class="pz"><b><?= $e(fiyat_yaz($fiyat)) ?></b><?php if ($u['ind']): ?><s><?= $e(fiyat_yaz($u['f'])) ?></s><?php endif; ?></div><p class="kdv">KDV dahil</p>
-<?php else: ?><p class="ask">Fiyat bilgisi için bize yazın</p><?php endif; ?>
-<a class="bt" href="<?= $e($msg) ?>" target="_blank" rel="noopener">Sipariş ver</a></article>
+<?php if ($fiyat): ?><div class="pz"><b><?= $e(fiyat_yaz($fiyat)) ?></b><?php if ($u['ind']): ?><s><?= $e(fiyat_yaz($u['f'])) ?></s><?php endif; ?></div><p class="kdv"><?= $L('KDV dahil', 'VAT included') ?></p>
+<?php else: ?><p class="ask"><?= $L('Fiyat bilgisi için bize yazın', 'Message us for the price') ?></p><?php endif; ?>
+<a class="bt" href="<?= $e($msg) ?>" target="_blank" rel="noopener"><?= $L('Sipariş ver', 'Order') ?></a></article>
 <?php endforeach; ?></div>
-<?php if (!empty($r['ucret_notu'])): ?><div class="note"><span>✓</span><div>Bu reçetedeki ürünleri merkezimizden aldığınızda <?= ANALIZ_UCRETI ?> online analiz ücreti alınmaz.</div></div><?php endif; ?></section><?php endif; ?>
-<?php if ($r['islemler']): ?><section class="card"><h2><span class="n"><?= ++$no ?></span>Merkezimizde önerilen uygulamalar</h2><p><?= $paragraf($r['islemler']) ?></p></section><?php endif; ?>
-<?php if ($r['notlar']): ?><section class="card"><h2><span class="n"><?= ++$no ?></span>Dikkat etmeniz gerekenler</h2><p><?= $paragraf($r['notlar']) ?></p></section><?php endif; ?>
-<?php if ($r['kontrol']): ?><section class="card ctl"><div><p class="ey" style="margin-bottom:4px">Kontrol</p><span class="d"><?= $e($tarih($r['kontrol'])) ?></span></div><p style="margin:0 0 0 auto;max-width:360px;font-size:14px">Bu tarihte cildinizin nasıl değiştiğine birlikte bakalım. Yeni fotoğraflarınızı WhatsApp’tan gönderebilirsiniz.</p></section><?php endif; ?>
-<div class="act"><?php if ($r['urunler']): ?><a class="wa" href="<?= $e($waTum) ?>" target="_blank" rel="noopener">Tüm ürünleri WhatsApp’tan sipariş et</a><?php endif; ?>
-<a class="wa" style="background:var(--dark)" href="https://wa.me/905461501554?text=<?= rawurlencode('Merhaba, cilt bakım reçetemle ilgili bir sorum var.') ?>" target="_blank" rel="noopener">Soru sor</a>
-<button class="pdf" type="button" onclick="window.print()">PDF olarak kaydet</button></div>
-<div class="sig"><p class="nm">Tuğba Akkaya</p><span class="un">Usta Öğretici · Uzman Estetisyen</span></div>
-<p class="ft">Bu reçete gönderdiğiniz fotoğraf ve bilgilere dayanan kişisel bir bakım önerisidir; tıbbi muayene veya teşhis yerine geçmez.<br>
-Tuğba Akkaya Güzellik ve Estetik Merkezi · Kemalpaşa Mah. Kenan Sofuoğlu Cad. Adatepe Plaza No:2/B, Serdivan / Sakarya · <a href="tel:+905461501554">0546 150 15 54</a></p>
+<?php if (!empty($r['ucret_notu'])): ?><div class="note"><span>✓</span><div><?= $L('Bu reçetedeki ürünleri merkezimizden aldığınızda ' . ANALIZ_UCRETI . ' online analiz ücreti alınmaz.', 'If you buy the products in this plan from our centre, the ' . str_replace('.', ',', ANALIZ_UCRETI) . ' online analysis fee is waived.') ?></div></div><?php endif; ?></section><?php endif; ?>
+<?php if ($r['islemler']): ?><section class="card"><h2><span class="n"><?= ++$no ?></span><?= $L('Merkezimizde önerilen uygulamalar', 'Recommended treatments at our centre') ?></h2><p><?= $paragraf($r['islemler']) ?></p></section><?php endif; ?>
+<?php if ($r['notlar']): ?><section class="card"><h2><span class="n"><?= ++$no ?></span><?= $L('Dikkat etmeniz gerekenler', 'Important notes') ?></h2><p><?= $paragraf($r['notlar']) ?></p></section><?php endif; ?>
+<?php if ($r['kontrol']): ?><section class="card ctl"><div><p class="ey" style="margin-bottom:4px"><?= $L('Kontrol', 'Follow-up') ?></p><span class="d"><?= $e($gun($r['kontrol'])) ?></span></div><p style="margin:0 0 0 auto;max-width:360px;font-size:14px"><?= $L('Bu tarihte cildinizin nasıl değiştiğine birlikte bakalım. Yeni fotoğraflarınızı WhatsApp’tan gönderebilirsiniz.', 'On this date we will review how your skin has changed. You can send new photos on WhatsApp.') ?></p></section><?php endif; ?>
+<div class="act"><?php if ($r['urunler']): ?><a class="wa" href="<?= $e($waTum) ?>" target="_blank" rel="noopener"><?= $L('Tüm ürünleri WhatsApp’tan sipariş et', 'Order all products on WhatsApp') ?></a><?php endif; ?>
+<a class="wa" style="background:var(--dark)" href="https://wa.me/905461501554?text=<?= rawurlencode($L('Merhaba, cilt bakım reçetemle ilgili bir sorum var.', 'Hello, I have a question about my skincare plan.')) ?>" target="_blank" rel="noopener"><?= $L('Soru sor', 'Ask a question') ?></a>
+<button class="pdf" type="button" onclick="window.print()"><?= $L('PDF olarak kaydet', 'Save as PDF') ?></button></div>
+<div class="sig"><p class="nm">Tuğba Akkaya</p><span class="un"><?= $L('Usta Öğretici · Uzman Estetisyen', 'Master Trainer · Expert Aesthetician') ?></span></div>
+<p class="ft"><?= $L('Bu reçete gönderdiğiniz fotoğraf ve bilgilere dayanan kişisel bir bakım önerisidir; tıbbi muayene veya teşhis yerine geçmez.', 'This plan is personal skincare advice based on the photos and information you sent; it does not replace a medical examination or diagnosis.') ?><br>
+Tuğba Akkaya Güzellik ve Estetik Merkezi · Kemalpaşa Mah. Kenan Sofuoğlu Cad. Adatepe Plaza No:2/B, Serdivan / Sakarya · <a href="tel:+905461501554"><?= $L('0546 150 15 54', '+90 546 150 15 54') ?></a></p>
 </div></body></html>
