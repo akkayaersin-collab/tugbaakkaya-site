@@ -52,3 +52,15 @@ function fiyat_yaz(?float $n): string { return $n === null ? '' : number_format(
 function recete_dizini(): string { $d = analiz_klasoru() . '/.receteler'; if (!is_dir($d)) @mkdir($d, 0700, true); return $d; }
 const UZMAN_UNVAN = 'Tuğba Akkaya · Usta Öğretici · Uzman Estetisyen';
 const ANALIZ_UCRETI = '1.000 TL';
+
+/* bir danışanın reçeteleri (eski tek reçeteli kayıtlar da listeye çevrilir) */
+function receteler(array $k): array {
+    $l = $k['receteler'] ?? [];
+    if (!$l && !empty($k['recete']['token'])) $l = [$k['recete']];
+    return array_values(array_filter($l, fn($r) => !empty($r['token'])));
+}
+function tarih_tr($iso, bool $saat = false): string {
+    $ay = ['', 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    $t = strtotime((string)$iso); if (!$t) return '';
+    return date('j', $t) . ' ' . $ay[(int)date('n', $t)] . ' ' . date('Y', $t) . ($saat ? ' ' . date('H:i', $t) : '');
+}

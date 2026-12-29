@@ -6,11 +6,12 @@ header('X-Robots-Tag: noindex, nofollow'); header('Cache-Control: no-store, priv
 $tok = (string)($_GET['k'] ?? '');
 $id = preg_match('/^[a-f0-9]{32}$/', $tok) ? trim((string)@file_get_contents(recete_dizini() . '/' . $tok)) : '';
 $k = $id ? kayit_oku($id) : null;
-if (!$k || empty($k['recete']['token']) || !hash_equals($k['recete']['token'], $tok)) {
+$r = null; if ($k) foreach (receteler($k) as $x) if (hash_equals($x['token'], $tok)) $r = $x;
+if (!$r) {
     http_response_code(404);
     exit('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><p style="font:16px system-ui;padding:24px">Bu reçete bulunamadı veya süresi doldu. Bize WhatsApp’tan yazabilirsiniz: <a href="https://wa.me/905461501554">0546 150 15 54</a></p>');
 }
-$r = $k['recete']; $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+$e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
 $ad = $k['veri']['ad']['deger'] ?? '';
 $satirlar = fn($s) => array_values(array_filter(array_map('trim', explode("\n", (string)$s)), 'strlen'));
 $paragraf = fn($s) => nl2br($e($s));
@@ -61,7 +62,7 @@ ol{margin:0;padding-left:20px}ol li{margin:4px 0}ol li::marker{color:var(--acc);
 </style></head><body><div class="pg">
 <header class="hd"><img src="/assets/logo.png" alt="Tuğba Akkaya Güzellik ve Estetik Merkezi" width="150" height="68">
 <p class="ey">Online cilt analizi</p><h1>Kişiye özel cilt bakım reçeteniz</h1>
-<p class="to">Sayın <b><?= $e($ad) ?></b></p><p class="dt"><?= $e($tarih($r['guncelleme'] ?? $r['olusturma'])) ?></p></header>
+<p class="to">Sayın <b><?= $e($ad) ?></b></p><p class="dt">Reçete tarihi: <?= $e(tarih_tr($r['olusturma'])) ?><?php if (substr((string)($r['guncelleme'] ?? ''), 0, 10) !== substr((string)$r['olusturma'], 0, 10)): ?> · Güncellendi: <?= $e(tarih_tr($r['guncelleme'])) ?><?php endif; ?></p></header>
 <?php $no = 0; ?>
 <?php if ($r['cilt_tipi'] || $r['bulgular']): ?><section class="card"><h2><span class="n"><?= ++$no ?></span>Cilt değerlendirmeniz</h2>
 <?php if ($r['cilt_tipi']): ?><span class="chip">Cilt tipi: <?= $e($r['cilt_tipi']) ?></span><?php endif; ?>

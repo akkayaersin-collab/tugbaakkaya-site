@@ -8,22 +8,28 @@ $id = (string)($_GET['id'] ?? '');
 $k = kayit_oku($id);
 if (!$k) { http_response_code(404); exit('Kayıt bulunamadı.'); }
 $v = fn($n) => $k['veri'][$n]['deger'] ?? '';
-$r = $k['recete'] ?? [];
+$liste = receteler($k);
+$rt = (string)($_GET['r'] ?? $_POST['r'] ?? '');
+$sira = null; foreach ($liste as $i => $x) if (hash_equals($x['token'], $rt)) $sira = $i;
+$r = $sira !== null ? $liste[$sira] : [];
+/* kopyadan yeni reçete */
+$kopya = (string)($_GET['kopya'] ?? ''); if (!$r && $kopya !== '') foreach ($liste as $x) if (hash_equals($x['token'], $kopya)) { $r = $x; unset($r['token'], $r['olusturma'], $r['guncelleme'], $r['gonderim']); }
 
 $tel = preg_replace('/\D/', '', $v('telefon')); if (str_starts_with($tel, '0')) $tel = '9' . $tel; if (strlen($tel) === 10) $tel = '90' . $tel;
 $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
 $link = fn($t) => $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? 'tugbaakkaya.com') . '/analiz/recete.php?k=' . $t;
 
 /* WhatsApp'a gönder: durumu güncelle, WhatsApp'ı aç */
-if (isset($_GET['gonder']) && !empty($r['token'])) {
+if (isset($_GET['gonder']) && $sira !== null) {
     if (!hash_equals(csrf(), (string)$_GET['gonder'])) { http_response_code(400); exit('Geçersiz istek.'); }
-    $k['durum'] = 'Analiz gönderildi'; $k['recete']['gonderim'] = date('c'); kayit_yaz($id, $k);
+    $liste[$sira]['gonderim'] = date('c'); $k['receteler'] = $liste; unset($k['recete']); $k['durum'] = 'Analiz gönderildi'; kayit_yaz($id, $k);
+    $yenimi = count(array_filter($liste, fn($x) => !empty($x['gonderim']))) > 1;
     $ad = trim(explode(' ', trim($v('ad')))[0] ?? '');
-    $msg = "Merhaba $ad, online cilt analiziniz tamamlandı. Size özel hazırladığımız cilt bakım reçetenizi aşağıdaki bağlantıdan görebilirsiniz:\n\n" . $link($r['token']) . "\n\nSorularınız için buradan yazabilirsiniz.\nTuğba Akkaya Güzellik ve Estetik Merkezi";
+    $msg = "Merhaba $ad, " . ($yenimi ? "size özel hazırladığımız yeni cilt bakım reçeteniz hazır. Aşağıdaki bağlantıdan görebilirsiniz:" : "online cilt analiziniz tamamlandı. Size özel hazırladığımız cilt bakım reçetenizi aşağıdaki bağlantıdan görebilirsiniz:") . "\n\n" . $link($r['token']) . "\n\nSorularınız için buradan yazabilirsiniz.\nTuğba Akkaya Güzellik ve Estetik Merkezi";
     header('Location: https://wa.me/' . $tel . '?text=' . rawurlencode($msg), true, 303); exit;
 }
 
-$kaydedildi = false;
+$kaydedildi = isset($_GET['ok']);
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     csrf_kontrol();
     $t = fn($n, $m = 3000) => mb_substr(trim(str_replace("\r", '', (string)($_POST[$n] ?? ''))), 0, $m);
@@ -36,16 +42,19 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             'k' => mb_substr(trim((string)($u['k'] ?? '')), 0, 300)];
         if (count($urunler) >= 20) break;
     }
-    $k['recete'] = ['token' => $r['token'] ?? bin2hex(random_bytes(16)), 'olusturma' => $r['olusturma'] ?? date('c'), 'guncelleme' => date('c'), 'gonderim' => $r['gonderim'] ?? null,
+    $yeniR = ['token' => $r['token'] ?? bin2hex(random_bytes(16)), 'olusturma' => $r['olusturma'] ?? date('c'), 'guncelleme' => date('c'), 'gonderim' => $r['gonderim'] ?? null,
         'cilt_tipi' => $t('cilt_tipi', 80), 'bulgular' => $t('bulgular'), 'sabah' => $t('sabah'), 'aksam' => $t('aksam'), 'haftalik' => $t('haftalik', 1500),
         'islemler' => $t('islemler', 1500), 'notlar' => $t('notlar'), 'kontrol' => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($_POST['kontrol'] ?? '')) ? $_POST['kontrol'] : '',
         'ucret_notu' => !empty($_POST['ucret_notu']), 'urunler' => $urunler];
+    if ($sira !== null) $liste[$sira] = $yeniR; else { $liste[] = $yeniR; $sira = count($liste) - 1; }
+    $k['receteler'] = $liste; unset($k['recete']);
     if (($k['durum'] ?? 'Yeni') === 'Yeni') $k['durum'] = 'İncelendi';
     kayit_yaz($id, $k);
-    @file_put_contents(recete_dizini() . '/' . $k['recete']['token'], $id);
-    $r = $k['recete']; $kaydedildi = true;
+    @file_put_contents(recete_dizini() . '/' . $yeniR['token'], $id);
+    header('Location: recete_duzenle.php?id=' . $id . '&r=' . $yeniR['token'] . '&ok=1', true, 303); exit;
 }
-$yeni = !$r;
+$yeni = empty($r['token']);
+$no = $sira !== null ? $sira + 1 : count($liste) + 1;
 $r += ['cilt_tipi' => $v('cilt_tipi'), 'bulgular' => '', 'sabah' => '', 'aksam' => '', 'haftalik' => '', 'islemler' => '', 'notlar' => '', 'kontrol' => '', 'ucret_notu' => true, 'urunler' => []];
 $secili = array_map(fn($u) => ['s' => $u['s'], 'b' => $u['b'], 'n' => $u['n'], 'i' => $u['i'], 'f' => $u['f'] === null ? '' : fiyat_yaz($u['f']), 'd' => $u['d'] === null ? '' : fiyat_yaz($u['d']), 'ind' => $u['ind'], 'k' => $u['k']], $r['urunler']);
 $tumu = (string)@file_get_contents(__DIR__ . '/urunler.json') ?: '[]';
@@ -67,12 +76,13 @@ textarea{min-height:84px;resize:vertical}.cols textarea{min-height:130px}.hint{c
 .wa{background:#25A55F}.bos{color:#56625D;font-size:14px;margin:10px 0 0}
 @media(max-width:640px){.cols{grid-template-columns:1fr}.it .fx{grid-template-columns:1fr 1fr}.it .fx .tg{grid-column:1/-1;padding:0}}</style>
 <div class="w">
-<a href="goruntule.php?id=<?= $e($id) ?>">‹ Başvuruya dön</a>
-<h1 style="margin-top:10px">Kişiye özel bakım reçetesi</h1>
+<a href="goruntule.php?id=<?= $e($id) ?>#receteler">‹ Başvuruya ve tüm reçetelere dön</a>
+<h1 style="margin-top:10px">Reçete <?= $no ?><?= $yeni ? ' (yeni)' : '' ?></h1>
+<p class="hint" style="margin:0 0 14px"><?php if ($yeni): ?>Oluşturma tarihi kaydettiğinizde eklenir: <?= $e(tarih_tr(date('c'))) ?><?php else: ?>Oluşturma: <?= $e(tarih_tr($r['olusturma'], true)) ?><?php if (($r['guncelleme'] ?? '') !== ($r['olusturma'] ?? '')): ?> · Son düzenleme: <?= $e(tarih_tr($r['guncelleme'], true)) ?><?php endif; ?><?php if (!empty($r['gonderim'])): ?> · Gönderildi: <?= $e(tarih_tr($r['gonderim'], true)) ?><?php endif; ?><?php endif; ?></p>
 <?php if ($kaydedildi): ?><p class="ok">Reçete kaydedildi ✓ Önizleyip danışana gönderebilirsiniz.</p><?php endif; ?>
 <div class="sec who"><?php if ($ilk): ?><img src="goruntule.php?id=<?= $e($id) ?>&amp;f=<?= $e(rawurlencode($ilk)) ?>" alt=""><?php endif; ?>
 <div><p><b><?= $e($v('ad')) ?></b> · <?= $e($v('yas')) ?> · kendi gözlemi: <?= $e($v('cilt_tipi')) ?></p><p class="hint"><?= $e($v('problem')) ?></p></div></div>
-<form method="post" id="rf"><input type="hidden" name="csrf" value="<?= $e(csrf()) ?>"><input type="hidden" name="urunler_json" id="uj">
+<form method="post" id="rf"><input type="hidden" name="csrf" value="<?= $e(csrf()) ?>"><input type="hidden" name="urunler_json" id="uj"><input type="hidden" name="r" value="<?= $e($r['token'] ?? '') ?>">
 <div class="sec"><h2>Cilt değerlendirmesi</h2>
 <label>Cilt tipi</label><input type="text" name="cilt_tipi" value="<?= $e($r['cilt_tipi']) ?>" list="tipler" style="width:100%;box-sizing:border-box;border:1px solid #C9D2C6;border-radius:10px;padding:11px 12px;font:inherit">
 <datalist id="tipler"><option>Yağlı</option><option>Kuru</option><option>Karma</option><option>Normal</option><option>Hassas</option><option>Karma, hassas</option><option>Nemsiz (dehidrate)</option></datalist>
@@ -92,7 +102,7 @@ textarea{min-height:84px;resize:vertical}.cols textarea{min-height:130px}.hint{c
 <label style="display:flex;gap:10px;align-items:center;font-weight:500;margin-top:30px"><input type="checkbox" name="ucret_notu" value="1"<?= $r['ucret_notu'] ? ' checked' : '' ?> style="width:20px;height:20px"> “Ürünleri bizden alırsanız <?= ANALIZ_UCRETI ?> analiz ücreti alınmaz” notu görünsün</label></div></div>
 <div class="ac"><button class="btn">Reçeteyi kaydet</button>
 <?php if (!$yeni && !empty($r['token'])): ?><a class="btn lt" href="recete.php?k=<?= $e($r['token']) ?>" target="_blank" rel="noopener">Danışanın göreceği hali</a>
-<a class="btn wa" href="recete_duzenle.php?id=<?= $e($id) ?>&amp;gonder=<?= $e(csrf()) ?>" target="_blank" rel="noopener">WhatsApp’tan danışana gönder</a><?php endif; ?></div>
+<a class="btn wa" href="recete_duzenle.php?id=<?= $e($id) ?>&amp;r=<?= $e($r['token']) ?>&amp;gonder=<?= $e(csrf()) ?>" target="_blank" rel="noopener">WhatsApp’tan danışana gönder</a><?php endif; ?></div>
 </form></div>
 <script>(function(){
 var ALL=<?= $tumu ?>,SEL=<?= json_encode($secili, JSON_UNESCAPED_UNICODE) ?>;
