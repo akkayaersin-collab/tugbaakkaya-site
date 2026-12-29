@@ -70,7 +70,7 @@ $ara = mb_strtolower($v($k, 'ad') . ' ' . $v($k, 'telefon') . ' ' . $v($k, 'prob
 <img src="goruntule.php?id=<?= $id ?>&amp;f=<?= $e(rawurlencode($ilk)) ?>" alt="" loading="lazy">
 <span><b><?= $e($v($k, 'ad')) ?></b> <span class="s">· <?= $e($v($k, 'telefon')) ?> · <?= $e(date('d.m.Y H:i', $k['_t'])) ?><?= $v($k, 'cilt_tipi') ? ' · ' . $e($v($k, 'cilt_tipi')) : '' ?></span>
 <span class="p"><?= $e($v($k, 'problem')) ?></span><?php if (!empty($k['not'])): ?><span class="s">Not: <?= $e(mb_strimwidth($k['not'], 0, 90, '…')) ?></span><?php endif; ?></span>
-<span class="d <?= $dr === 'Yeni' ? 'Yeni' : '' ?>"><?= $e($dr) ?></span></a>
+<span class="d <?= $dr === 'Yeni' ? 'Yeni' : '' ?>"><?= $e($dr) ?><?= !empty($k['recete']) ? ' · Reçete ✓' : '' ?></span></a>
 <?php endforeach; ?>
 </div>
 <details><summary>Şifreyi değiştir</summary><form method="post" class="box" style="margin:14px 0;max-width:380px"><input type="hidden" name="csrf" value="<?= $e(csrf()) ?>">

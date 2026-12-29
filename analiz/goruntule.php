@@ -51,7 +51,7 @@ td{padding:10px 14px;border-bottom:1px solid #EEF1EC;vertical-align:top}td:first
 figure{margin:0;background:#fff;border:1px solid #DCE2D8;border-radius:12px;overflow:hidden}figure img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;background:#eee}
 figcaption{padding:8px 12px;font-size:14px;display:flex;justify-content:space-between}a{color:#4D6A5A}
 .b{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
-.wa{background:#25A55F;color:#fff}.dn{background:#fff;border:1px solid #DCE2D8;border-radius:12px;padding:14px 16px;margin:0 0 18px;display:grid;gap:10px}.dn select,.dn textarea{width:100%;box-sizing:border-box;border:1px solid #C9D2C6;border-radius:10px;padding:10px;font:inherit}.dn .sv{background:#24342E;color:#fff;justify-self:start}.ok{color:#2F6A47;font-weight:600}.bk{display:inline-block;margin-bottom:14px}.del{background:#fff;color:#C8423F;border:1px solid #C8423F}</style></head><body><div class="w">
+.wa{background:#25A55F;color:#fff}.rc{background:#24342E;color:#fff}.dn{background:#fff;border:1px solid #DCE2D8;border-radius:12px;padding:14px 16px;margin:0 0 18px;display:grid;gap:10px}.dn select,.dn textarea{width:100%;box-sizing:border-box;border:1px solid #C9D2C6;border-radius:10px;padding:10px;font:inherit}.dn .sv{background:#24342E;color:#fff;justify-self:start}.ok{color:#2F6A47;font-weight:600}.bk{display:inline-block;margin-bottom:14px}.del{background:#fff;color:#C8423F;border:1px solid #C8423F}</style></head><body><div class="w">
 <a class="bk" href="panel.php">‹ Tüm kayıtlar</a>
 <h1>Online cilt analizi başvurusu</h1>
 <p class="m">Gönderim: <?= $e(date('d.m.Y H:i', strtotime($k['tarih']))) ?> · Bu kayıt <?= $e($silinme) ?> tarihinde otomatik silinir.</p>
@@ -63,6 +63,6 @@ figcaption{padding:8px 12px;font-size:14px;display:flex;justify-content:space-be
 <figure><a href="<?= $e($src) ?>" target="_blank" rel="noopener"><img src="<?= $e($src) ?>" alt="<?= $e($p['etiket']) ?>" loading="lazy"></a>
 <figcaption><span><?= $e($p['etiket']) ?></span><a href="<?= $e($src) ?>&indir=1">İndir</a></figcaption></figure><?php endforeach; ?></div>
 <?php $tel = preg_replace('/\D/', '', $k['veri']['telefon']['deger']); if (str_starts_with($tel, '0')) $tel = '9' . $tel; if (strlen($tel) === 10) $tel = '90' . $tel; ?>
-<div class="b"><a class="btn wa" href="https://wa.me/<?= $e($tel) ?>" target="_blank" rel="noopener">Danışana WhatsApp’tan yaz</a>
+<div class="b"><a class="btn rc" href="recete_duzenle.php?id=<?= $e($id) ?>"><?= empty($k['recete']) ? 'Reçete hazırla' : 'Reçeteyi düzenle' ?></a><a class="btn wa" href="https://wa.me/<?= $e($tel) ?>" target="_blank" rel="noopener">Danışana WhatsApp’tan yaz</a>
 <form method="post" onsubmit="return confirm('Kayıt ve fotoğraflar kalıcı olarak silinsin mi?')"><input type="hidden" name="csrf" value="<?= $e(csrf()) ?>"><input type="hidden" name="sil" value="<?= $e($id) ?>"><button class="btn del">Kaydı sil</button></form></div>
 </div></body></html>

@@ -39,3 +39,16 @@ function kayit_sil(string $id): void {
 }
 function kayit_zamani(array $k, string $dir): int { $t = strtotime((string)($k['tarih'] ?? '')); return $t ?: (int)filemtime($dir); }
 const DURUMLAR = ['Yeni', 'İncelendi', 'Analiz gönderildi', 'Ürün aldı (ücretsiz)', 'Analiz ücreti alındı'];
+
+/* reçete yardımcıları */
+function fiyat_sayi(string $s): ?float {
+    $s = trim(str_replace(['₺', 'TL', 'tl', ' ', "\u{00A0}"], '', $s));
+    if ($s === '') return null;
+    if (str_contains($s, ',')) $s = str_replace(',', '.', str_replace('.', '', $s));
+    elseif (preg_match('/^\d{1,3}(\.\d{3})+$/', $s)) $s = str_replace('.', '', $s);
+    return is_numeric($s) ? (float)$s : null;
+}
+function fiyat_yaz(?float $n): string { return $n === null ? '' : number_format($n, 2, ',', '.') . ' ₺'; }
+function recete_dizini(): string { $d = analiz_klasoru() . '/.receteler'; if (!is_dir($d)) @mkdir($d, 0700, true); return $d; }
+const UZMAN_UNVAN = 'Tuğba Akkaya · Usta Öğretici · Uzman Estetisyen';
+const ANALIZ_UCRETI = '1.000 TL';
